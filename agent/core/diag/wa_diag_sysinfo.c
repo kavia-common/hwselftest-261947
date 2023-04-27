@@ -580,7 +580,7 @@ static bool getUpnpResults()
 
                 /* Take only last 4 characters of serial number */
                 const int len = 4;
-                char token[len];
+                char token[len+1];
                 int digits = 0;
                 int sno_length = strlen(param_Sno);
 

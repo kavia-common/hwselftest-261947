@@ -236,7 +236,7 @@ int WA_DIAG_HDMIOUT_status(void *instanceHandle, void *initHandle, json_t **para
                 else
 #endif
 	            WA_DBG("WA_UTILS_VPORT_IsHdcpEnabled: WA_DIAG_ERRCODE_HDMI_NO_HDCP\n");
-                    ret = setReturnData(WA_DIAG_ERRCODE_HDMI_NO_HDCP, params);
+                ret = setReturnData(WA_DIAG_ERRCODE_HDMI_NO_HDCP, params);
                 break;
 
             default:
@@ -255,7 +255,7 @@ int WA_DIAG_HDMIOUT_status(void *instanceHandle, void *initHandle, json_t **para
         else
 #endif
             WA_DBG("WA_UTILS_VPORT_IsHdcpEnabled: WA_DIAG_ERRCODE_HDMI_NO_DISPLAY\n");  
-            ret = setReturnData(WA_DIAG_ERRCODE_HDMI_NO_DISPLAY, params);
+        ret = setReturnData(WA_DIAG_ERRCODE_HDMI_NO_DISPLAY, params);
     }
 
 end:
