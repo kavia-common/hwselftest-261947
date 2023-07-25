@@ -299,8 +299,7 @@ void Ws::disconnect()
         cbCond.wait(condLock, [&]{return !connected;});
         HWST_DBG("ws-disconnect-confirmed");
     }
-    conn.release(); //since nopoll_conn_close() is already done no .reset() must be called.
-
+    conn.reset();
 end:
     HWST_DBG("ws-disconnect");
 }

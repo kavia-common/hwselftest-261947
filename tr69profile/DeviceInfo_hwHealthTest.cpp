@@ -602,7 +602,7 @@ bool set_Device_DeviceInfo_RFC_hwHealthTestWAN_WANEndPointURL(const char *log_mo
     }
 
     char URL[256] = {'\0'};
-    strcpy(URL, stMsgData->paramValue);
+    strncpy(URL, stMsgData->paramValue, 255);
 
     create_emptyStrResponse(stMsgData);
 
