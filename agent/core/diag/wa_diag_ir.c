@@ -389,7 +389,12 @@ int WA_DIAG_IR_status(void *instanceHandle, void *initHandle, json_t **params)
 
     /* Use log file name from config if present */
     if (jsonConfig)
-        json_unpack(jsonConfig, "{ss}", "logfile", &logfile);
+    //CID 80658: Unchecked return value (CHECKED_RETURN)    
+    if (json_unpack(jsonConfig, "{ss}", "logfile", &logfile) != 0)
+    {
+        WA_ERROR("Log file not provided\n");
+        logfile = NULL;
+    }
     
     if (!jsonConfig || (json_unpack(jsonConfig, "{ss}", "logpattern", &logpattern) != 0))
     {

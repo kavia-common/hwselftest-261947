@@ -243,6 +243,8 @@ char **WA_UTILS_FILEOPS_OptionFindMultiple(const char *fname, const char *patter
 
     if ((fd = fopen(fname,"r")) == NULL)
     {
+        //CID 88298: Resource leak (RESOURCE_LEAK)
+        free(multiple);
         return NULL;
     }
 

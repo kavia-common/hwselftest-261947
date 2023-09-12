@@ -563,9 +563,12 @@ bool Sched::multipleInstances()
     p = popen("/bin/systemctl show -p ActiveState hwselftest | sed \"s/ActiveState=//g\"", "r");
     if(p != NULL)
     {
-        fscanf(p, "%s", stat);
-        ret = (!strcmp(stat, "active") || !strcmp(stat, "activating")) ? true : false;
-        pclose(p);
+        //CID 175598: Unchecked return value from library (CHECKED_RETURN)
+        if (fscanf(p, "%s", stat) == 1)
+        {
+            ret = (!strcmp(stat, "active") || !strcmp(stat, "activating")) ? true : false;
+        }
+	pclose(p);
     }
 
     return ret;

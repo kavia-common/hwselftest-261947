@@ -144,7 +144,13 @@ int WA_UTILS_ID_Release(WA_UTILS_ID_t id)
         goto end;
     }
 
-    WA_UTILS_ID_ReleaseUnsafe(&idBox, id);
+    //CID 83631: Unchecked return value (CHECKED_RETURN)
+    status = WA_UTILS_ID_ReleaseUnsafe(&idBox, id);
+    if(status != 0)
+    {
+        WA_ERROR("WA_UTILS_ID_Release(): WA_UTILS_ID_ReleaseUnsafe(): %d\n", status);
+        goto end;
+    }
 
     status = WA_OSA_MutexUnlock(idMutex);
     if(status != 0)

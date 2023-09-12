@@ -292,7 +292,13 @@ static int storeBuffer(const char * filename, char * buffer, size_t totalSize)
     }
 
     fsync(f);
-    posix_fadvise(f, 0, 0, POSIX_FADV_DONTNEED);
+    //CID 82297: Unchecked return value from library (CHECKED_RETURN)
+    if (posix_fadvise(f, 0, 0, POSIX_FADV_DONTNEED) !=0)
+    {
+        WA_ERROR("posix_fadvise failed for %s : %i (%s)\n", filename, errno, strerror(errno));
+        close(f);
+        return WA_DIAG_ERRCODE_FAILURE;
+    }
     close(f);
     return WA_DIAG_ERRCODE_SUCCESS;
 }

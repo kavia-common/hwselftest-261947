@@ -520,9 +520,11 @@ void *WA_OSA_MutexCreate()
     }
 
     pMutex = malloc(sizeof(pthread_mutex_t));
-
-    status = pthread_mutex_init((pthread_mutex_t*)pMutex,
-            (const pthread_mutexattr_t*)NULL);
+    //CID 80553 : Dereference before null check (REVERSE_INULL)
+    if(pMutex != NULL)
+    {
+        status = pthread_mutex_init((pthread_mutex_t*)pMutex, (const pthread_mutexattr_t*)NULL);
+    }
     if(status != 0)
     {
         WA_ERROR("WA_OSA_MutexCreate() pthread_mutex_init(): %d\n", status);
@@ -624,8 +626,11 @@ void *WA_OSA_SemCreate(int val)
     }
 
     pSem = malloc(sizeof(sem_t));
-
-    status = sem_init(pSem, 0, val);
+    //CID 90581: Dereference before null check (REVERSE_INULL)
+    if(pSem != NULL)
+    {
+        status = sem_init(pSem, 0, val);
+    }
     if(status != 0)
     {
         WA_ERROR("WA_OSA_SemCreate() sem_init(): %d\n", status);
@@ -638,7 +643,9 @@ void *WA_OSA_SemCreate(int val)
     err_sem:
     if(pSem != NULL)
     {
+        //CID 86302: Use after free (USE_AFTER_FREE)
         free(pSem);
+        pSem = NULL;
     }
     end:
     WA_RETURN("WA_OSA_SemCreate(): %p\n", pSem);
@@ -773,8 +780,11 @@ void *WA_OSA_CondCreate()
     }
 
     pCond = malloc(sizeof(WA_OSA_cond_t));
-
-    status = pthread_cond_init(&(pCond->cond), (const pthread_condattr_t*)NULL);
+    //CID 80719: Dereference before null check (REVERSE_INULL)
+    if(pCond != NULL)
+    {
+        status = pthread_cond_init(&(pCond->cond), (const pthread_condattr_t*)NULL);
+    }
     if(status != 0)
     {
         WA_ERROR("WA_OSA_CondCreate() pthread_cond_init(): %d\n", status);
@@ -799,7 +809,9 @@ void *WA_OSA_CondCreate()
     err_cond:
     if(pCond != NULL)
     {
+        //CID 86193: Use after free (USE_AFTER_FREE)
         free(pCond);
+        pCond = NULL;
     }
     end:
     WA_RETURN("WA_OSA_CondCreate(): %p\n", pCond);

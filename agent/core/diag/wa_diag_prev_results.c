@@ -64,7 +64,12 @@ int WA_DIAG_PREV_RESULTS_Info(void *instanceHandle, void *initHandle, json_t **p
     /* try to get expiry time from config file */
     config = ((WA_DIAG_proceduresConfig_t *)initHandle)->config;
     if (config)
-        json_unpack(config, "{s:i}", "expiry_time", &expiry_time);
+        //CID 89485: Unchecked return value (CHECKED_RETURN)
+        if (json_unpack(config, "{s:i}", "expiry_time", &expiry_time) != 0)
+        {
+            WA_ERROR("Failed to unpack\n");
+            return -1;
+        }
 
     WA_DBG("WA_DIAG_PREV_RESULTS_Info(): results expiry time is %d min (0=never)\n", expiry_time);
 

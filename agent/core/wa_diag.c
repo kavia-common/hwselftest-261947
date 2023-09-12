@@ -249,10 +249,13 @@ int WA_DIAG_Init(const WA_DIAG_proceduresConfig_t *diags)
                 goto err_adapters;
             }
         }
-
-        pContext->handle = procedureHandle;
-        pContext->pConfig = pConfig;
-        WA_UTILS_LIST_ClearList(pContext->instancesList);
+        //CID 81564: Dereference after null check (FORWARD_NULL)
+        if(pContext != NULL)
+        {
+            pContext->handle = procedureHandle;
+            pContext->pConfig = pConfig;
+            WA_UTILS_LIST_ClearList(pContext->instancesList);
+        }
     }
     status = 0;
     goto end;
@@ -477,6 +480,8 @@ int WA_DIAG_Send(void *instanceHandle, json_t *json, void *responseCookie)
     int status = -1;
     WA_DIAG_procedureInstance_t *pInstance= (WA_DIAG_procedureInstance_t *)instanceHandle;
     WA_OSA_Qjmsg_t qjmsg;
+    //CID 87667: Uninitialized pointer read (UNINIT)
+    qjmsg.json = NULL;
     char tmp[10];
 
     WA_ENTER("WA_DIAG_Send(instanceHandle=%p json=%p responseCookie=%p)\n",

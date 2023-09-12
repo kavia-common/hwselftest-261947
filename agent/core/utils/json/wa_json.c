@@ -172,7 +172,11 @@ int WA_UTILS_JSON_RpcValidateTxt(const char *const msg, size_t len, json_t **pJs
     }
 
     end:
-    WA_RETURN("WA_UTILS_JSON_RpcValidateTxt(): %d *json=%p\n", status, *pJson);
+    //CID 83930: Dereference after null check (FORWARD_NULL)
+    if(pJson != NULL)
+    {
+        WA_RETURN("WA_UTILS_JSON_RpcValidateTxt(): %d *json=%p\n", status, *pJson);
+    }
     return status;
 }
 

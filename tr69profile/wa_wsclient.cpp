@@ -594,7 +594,15 @@ bool wa_wsclient::set_tune_type(unsigned int tune_type)
             struct stat buffer;
             if (stat(HWSELFTEST_TUNE_RESULTS_FILE, &buffer) == 0)
             {
-                remove(HWSELFTEST_TUNE_RESULTS_FILE);
+                //CID 160641:Unchecked return value from library (CHECKED_RETURN)
+                if (remove(HWSELFTEST_TUNE_RESULTS_FILE) == 0)
+                {
+                    log("File removed successfully.\n");
+                }
+                else
+                {
+                    log("Error removing HWSELFTEST_TUNE_RESULTS_FILE.\n");
+                }
             }
         }
         else
@@ -605,7 +613,15 @@ bool wa_wsclient::set_tune_type(unsigned int tune_type)
         struct stat buffer;
         if (stat(HWSELFTEST_TUNE_TYPE_FILE, &buffer) == 0)
         {
-            remove(HWSELFTEST_TUNE_TYPE_FILE);
+            //CID 160641:Unchecked return value from library (CHECKED_RETURN)
+            if (remove(HWSELFTEST_TUNE_TYPE_FILE) == 0)
+            {
+                log("File removed successfully.\n");
+            }
+            else
+            {
+                log("Error removing HWSELFTEST_TUNE_TYPE_FILE.\n");
+            }
         }
     }
 

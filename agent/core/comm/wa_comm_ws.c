@@ -323,12 +323,18 @@ int WA_COMM_WS_Callback(void *cookie, json_t *json)
 closing:
         /* closing */
         free(wsMsg);
+        wsMsg = NULL;
         status = -1;
     }
     s1 = WA_OSA_CondUnlock(pConnection->conVarSend);
     if(s1 != 0)
     {
-        free(wsMsg);
+        //CID 83358: Double free (USE_AFTER_FREE)
+        if (wsMsg != NULL)
+        {
+            free(wsMsg);
+            wsMsg = NULL;
+        }
         WA_ERROR("WA_COMM_WS_Callback(): WA_OSA_CondLock(): %d\n", s1);
         status = -1;
         goto end;

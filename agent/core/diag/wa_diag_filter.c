@@ -301,9 +301,15 @@ static int initResultFilterBufferFile()
 
     if (stat(TEMPORARY_RESULT_FILTER_BUFFER_FILE, &buffer) == 0)
     {
-        remove(DEFAULT_RESULT_FILTER_BUFFER_FILE);
-        rename(TEMPORARY_RESULT_FILTER_BUFFER_FILE, DEFAULT_RESULT_FILTER_BUFFER_FILE);
-        WA_DBG("initResultFilterBufferFile(): Buffer file initialized with new RFC configuration\n");
+        //CID 181075: Unchecked return value from library (CHECKED_RETURN)
+        if (remove(DEFAULT_RESULT_FILTER_BUFFER_FILE) == 0)
+        {
+            //CID 181028: Unchecked return value from library (CHECKED_RETURN)
+            if (rename(TEMPORARY_RESULT_FILTER_BUFFER_FILE, DEFAULT_RESULT_FILTER_BUFFER_FILE) != -1)
+            {
+                WA_DBG("initResultFilterBufferFile(): Buffer file initialized with new RFC configuration\n");
+            }
+        }
     }
 
     status = assignFilterTypes();
@@ -666,11 +672,14 @@ int WA_FILTER_DumpResultFilter()
 
     if (stat(TEMPORARY_RESULT_FILTER_BUFFER_FILE, &buffer) == 0)
     {
-        remove(DEFAULT_RESULT_FILTER_BUFFER_FILE);
-        if (rename(TEMPORARY_RESULT_FILTER_BUFFER_FILE, DEFAULT_RESULT_FILTER_BUFFER_FILE) != -1)
+        //CID 181079: Unchecked return value from library (CHECKED_RETURN)
+        if (remove(DEFAULT_RESULT_FILTER_BUFFER_FILE) == 0)
         {
-            status = 0;
-            WA_DBG("WA_FILTER_DumpResultFilter(): Result filter buffer file updated with current results\n");
+            if (rename(TEMPORARY_RESULT_FILTER_BUFFER_FILE, DEFAULT_RESULT_FILTER_BUFFER_FILE) != -1)
+            {
+                status = 0;
+                WA_DBG("WA_FILTER_DumpResultFilter(): Result filter buffer file updated with current results\n");
+            }
         }
     }
 
